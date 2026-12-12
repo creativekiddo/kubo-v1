@@ -118,6 +118,22 @@ void setup() {
   configTime(19800, 0, "pool.ntp.org");
   bootAnimation();
 }
+// SD Card - Mela add pannu
+#include <SD.h>
+#include <SPI.h>
+#define SD_CS 5
+
+void setupSD() {
+  if(!SD.begin(SD_CS)) {
+    display.clearDisplay();
+    display.setCursor(0,20); display.print("SD Card Failed!");
+    display.display(); delay(1000);
+    return;
+  }
+  display.clearDisplay();
+  display.setCursor(0,20); display.print("SD Card OK!");
+  display.display(); delay(1000);
+}
 
 void loop() {
   handleTouch();
