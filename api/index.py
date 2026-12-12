@@ -1,40 +1,21 @@
-from flask import Flask, request, jsonify
-import google.generativeai as genai
-from gtts import gTTS
-import io, os
+# Pazhaya Route - THAPPU
+# @app.route('/api/chat')
 
-app = Flask(__name__)
-
-# Gemini Setup
-api_key = os.environ.get("GEMINI_API_KEY")
-if api_key:
-    genai.configure(api_key=api_key)
-    model = genai.GenerativeModel("gemini-1.5-flash")
-else:
-    model = None
-
+# Pudhu Route - CORRECT - Rendum vechidalam!
 @app.route('/api/chat')
+@app.route('/chat')
 def chat():
     msg = request.args.get('msg','')
-    if model is None:
-        return jsonify({"reply": "API Key illa da!"})
-    prompt = f"Nee KUBO, oru cute Jellyfish Robot. Tanglish la, friendly ah, short ah reply pannu. Kelvi: {msg}"
-    try:
-        response = model.generate_content(prompt)
-        reply = response.text
-    except Exception as e:
-        reply = "Sorry da, Brain busy!"
+    # ... same code
     return jsonify({"reply": reply})
 
 @app.route('/api/speak')
+@app.route('/speak')
 def speak():
-    text = request.args.get('text','Hi da!')
-    tts = gTTS(text=text, lang='en', slow=False)
-    buf = io.BytesIO()
-    tts.write_to_fp(buf)
-    buf.seek(0)
-    return buf.read(), 200, {'Content-Type': 'audio/mpeg'}
+    # ... same code
+    pass
 
 @app.route('/')
+@app.route('/api')
 def home():
     return "KUBO Online!"
