@@ -1,0 +1,10 @@
+{
+  "name": "KUBO",
+  "version": "v1.0",
+  "theme": "jellyfish",
+  "voice": "robo",
+  "wifi": "",
+  "server_ip": "192.168.1.100",
+  "ai_mode": false,
+  "reminders": []
+}
